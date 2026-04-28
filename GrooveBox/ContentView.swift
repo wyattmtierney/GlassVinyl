@@ -63,7 +63,7 @@ struct SidebarView: View {
                 .foregroundStyle(
                     selectedStage == stage ? stage.accentColor : .primary
                 )
-                .badge(badge(for: stage))
+                .badge(badge(for: stage).map { Text(verbatim: "\($0)") })
         }
         .listStyle(.sidebar)
         .navigationTitle("GrooveBox")

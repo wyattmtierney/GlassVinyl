@@ -1,4 +1,6 @@
 import AVFoundation
+import Accelerate
+import AudioToolbox
 import CoreAudio
 import Combine
 
@@ -18,6 +20,22 @@ enum RecordingState: Equatable {
     case paused
 }
 
+// MARK: - Errors
+
+enum RecordingError: LocalizedError {
+    case permissionDenied
+    case noInputDevice
+
+    var errorDescription: String? {
+        switch self {
+        case .permissionDenied:
+            return "Microphone access denied. Enable it in System Settings › Privacy & Security › Microphone."
+        case .noInputDevice:
+            return "No audio input device available."
+        }
+    }
+}
+
 // MARK: - Engine
 
 @MainActor
@@ -27,20 +45,21 @@ final class AudioEngine: ObservableObject {
     @Published var selectedDevice: AudioDevice?
     @Published var state: RecordingState = .idle
     @Published var duration: TimeInterval = 0
-    @Published var inputLevels: [Float] = [0, 0]   // L / R, 0-1 linear
+    @Published var inputLevels: [Float] = [0, 0]
     @Published var waveformSamples: [Float] = Array(repeating: 0, count: 1024)
     @Published var recordingURL: URL?
 
     private var avEngine = AVAudioEngine()
-    private var audioFile: AVAudioFile?
+    nonisolated(unsafe) private var audioFile: AVAudioFile?
     private var startTime: Date?
     private var accumulatedDuration: TimeInterval = 0
     private var durationTimer: Timer?
-    private let ringBuffer = RingBuffer<Float>(capacity: 8192)
+    nonisolated(unsafe) private let ringBuffer = RingBuffer<Float>(capacity: 8192)
 
-    // Desired capture format (if device supports it)
-    private let targetSampleRate: Double = 96_000
-    private let targetChannels: AVAudioChannelCount = 2
+    // Serial queue for disk I/O — keeps writes off the real-time render thread
+    nonisolated(unsafe) private let diskWriteQueue = DispatchQueue(
+        label: "com.groovebox.diskwrite", qos: .utility
+    )
 
     init() {
         Task { enumerateDevices() }
@@ -78,13 +97,26 @@ final class AudioEngine: ObservableObject {
 
     // MARK: Recording lifecycle
 
-    func startRecording() throws {
+    func startRecording() async throws {
+        // Request microphone permission if not yet determined
+        let permission = AVAudioApplication.shared.recordPermission
+        if permission == .undetermined {
+            let granted = await AVAudioApplication.requestRecordPermission()
+            guard granted else { throw RecordingError.permissionDenied }
+        } else {
+            guard permission == .granted else { throw RecordingError.permissionDenied }
+        }
+
         avEngine = AVAudioEngine()
         let inputNode = avEngine.inputNode
-        let hwFormat  = inputNode.outputFormat(forBus: 0)
 
+        // Wire the selected device before querying formats
+        if let device = selectedDevice {
+            applyInputDevice(device, to: inputNode)
+        }
+
+        let hwFormat = inputNode.outputFormat(forBus: 0)
         let outputURL = makeOutputURL()
-        // Write at native hw format; export manager will transcode to target quality
         audioFile = try AVAudioFile(forWriting: outputURL, settings: hwFormat.settings)
 
         inputNode.installTap(onBus: 0, bufferSize: 4096, format: hwFormat) { [weak self] buffer, _ in
@@ -127,23 +159,26 @@ final class AudioEngine: ObservableObject {
             accumulatedDuration += Date().timeIntervalSince(start)
         }
         duration = accumulatedDuration
-        audioFile = nil
+        diskWriteQueue.sync { self.audioFile = nil }  // drain pending writes first
         accumulatedDuration = 0
         startTime = nil
         state = .idle
     }
 
-    // MARK: Private helpers
+    // MARK: Tap handler (runs on the real-time render thread)
 
     nonisolated private func handleTap(_ buffer: AVAudioPCMBuffer) {
-        // Write to disk
-        try? audioFile?.write(from: buffer)
+        // Copy buffer and write to disk on a utility queue — never block the render thread
+        if let file = audioFile, let copy = buffer.copy() as? AVAudioPCMBuffer {
+            diskWriteQueue.async {
+                try? file.write(from: copy)
+            }
+        }
 
         guard let data = buffer.floatChannelData else { return }
-        let frameCount = Int(buffer.frameLength)
+        let frameCount  = Int(buffer.frameLength)
         let channelCount = Int(buffer.format.channelCount)
 
-        // Compute peak levels per channel
         var levels = [Float](repeating: 0, count: channelCount)
         for ch in 0..<channelCount {
             var peak: Float = 0
@@ -151,10 +186,8 @@ final class AudioEngine: ObservableObject {
             levels[ch] = peak
         }
 
-        // Push left-channel samples into ring buffer for waveform
         let leftChannel = UnsafeBufferPointer(start: data[0], count: frameCount)
         ringBuffer.writeContentsOf(leftChannel)
-
         let snapshot = ringBuffer.read(count: 1024)
 
         Task { @MainActor [weak self] in
@@ -164,6 +197,23 @@ final class AudioEngine: ObservableObject {
         }
     }
 
+    // MARK: Device switching
+
+    private func applyInputDevice(_ device: AudioDevice, to inputNode: AVAudioInputNode) {
+        guard let audioUnit = inputNode.audioUnit else { return }
+        var deviceID = device.id
+        AudioUnitSetProperty(
+            audioUnit,
+            kAudioOutputUnitProperty_CurrentDevice,
+            kAudioUnitScope_Global,
+            0,
+            &deviceID,
+            UInt32(MemoryLayout<AudioDeviceID>.size)
+        )
+    }
+
+    // MARK: Duration timer
+
     private func startDurationTimer() {
         durationTimer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
             guard let self, let start = self.startTime else { return }
@@ -172,6 +222,8 @@ final class AudioEngine: ObservableObject {
             }
         }
     }
+
+    // MARK: Helpers
 
     private func makeOutputURL() -> URL {
         let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
@@ -192,7 +244,18 @@ final class AudioEngine: ObservableObject {
             mElement: kAudioObjectPropertyElementMain
         )
         var size: UInt32 = 0
-        return AudioObjectGetPropertyDataSize(id, &address, 0, nil, &size) == noErr && size > MemoryLayout<AudioBufferList>.size
+        guard AudioObjectGetPropertyDataSize(id, &address, 0, nil, &size) == noErr,
+              size > 0 else { return false }
+
+        let ptr = UnsafeMutableRawPointer.allocate(
+            byteCount: Int(size),
+            alignment: MemoryLayout<AudioBufferList>.alignment
+        )
+        defer { ptr.deallocate() }
+        guard AudioObjectGetPropertyData(id, &address, 0, nil, &size, ptr) == noErr else {
+            return false
+        }
+        return ptr.load(as: AudioBufferList.self).mNumberBuffers > 0
     }
 
     private func deviceName(_ id: AudioDeviceID) -> String? {

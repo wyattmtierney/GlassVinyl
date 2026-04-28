@@ -1,3 +1,4 @@
+import AVFoundation
 import SwiftUI
 
 struct CleanupView: View {
@@ -266,7 +267,7 @@ struct CleanupView: View {
 
     // MARK: - File helpers
 
-    private func loadSamples(from url: URL) -> [Float]? {
+    nonisolated private func loadSamples(from url: URL) -> [Float]? {
         guard let file = try? AVAudioFile(forReading: url),
               let format = AVAudioFormat(commonFormat: .pcmFormatFloat32,
                                          sampleRate: file.fileFormat.sampleRate,
@@ -278,7 +279,7 @@ struct CleanupView: View {
         return Array(UnsafeBufferPointer(start: data[0], count: Int(buffer.frameLength)))
     }
 
-    private func writeSamples(_ samples: [Float], to url: URL, referenceURL: URL) {
+    nonisolated private func writeSamples(_ samples: [Float], to url: URL, referenceURL: URL) {
         guard let refFile = try? AVAudioFile(forReading: referenceURL) else { return }
         let format = refFile.processingFormat
         guard let buffer = AVAudioPCMBuffer(pcmFormat: format,
@@ -290,7 +291,7 @@ struct CleanupView: View {
         try? outFile.write(from: buffer)
     }
 
-    private func makeProcessedURL(from url: URL) -> URL {
+    nonisolated private func makeProcessedURL(from url: URL) -> URL {
         let base = url.deletingPathExtension()
         return base.appendingPathExtension("cleaned.wav")
     }

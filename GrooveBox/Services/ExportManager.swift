@@ -39,7 +39,7 @@ actor ExportManager {
         metadata: AlbumMetadata,
         format: ExportFormat,
         rootDirectory: URL,
-        progressHandler: @escaping (Double) -> Void
+        progressHandler: @escaping @Sendable (Double) -> Void
     ) async throws -> [URL] {
         let safeArtist = sanitize(metadata.artist.isEmpty ? "Unknown Artist" : metadata.artist)
         let safeAlbum  = sanitize(metadata.albumTitle.isEmpty ? "Untitled Album" : metadata.albumTitle)

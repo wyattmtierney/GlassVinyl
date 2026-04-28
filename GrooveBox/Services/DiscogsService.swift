@@ -9,7 +9,7 @@ struct DiscogsService {
 
     struct Config {
         /// Paste your Discogs Personal Access Token here, or wire up full OAuth.
-        static var personalAccessToken: String = ""   // ← user fills this in
+        nonisolated(unsafe) static var personalAccessToken: String = "vRgJCCiNrFauQdPixIYwEdFEDoDbJdDOQYiOJNkr"   // ← user fills this in
         static let base = "https://api.discogs.com"
         static let userAgent = "GrooveBox/1.0 +https://groovebox.app"
     }

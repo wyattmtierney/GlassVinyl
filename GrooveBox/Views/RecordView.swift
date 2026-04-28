@@ -121,11 +121,13 @@ struct RecordView: View {
             switch engine.state {
             case .idle:
                 ControlButton(label: "Record", icon: "circle.fill", tint: .red) {
-                    do {
-                        try engine.startRecording()
-                        session.recordingURL = engine.recordingURL
-                    } catch {
-                        print("Recording start error: \(error)")
+                    Task {
+                        do {
+                            try await engine.startRecording()
+                            session.recordingURL = engine.recordingURL
+                        } catch {
+                            print("Recording start error: \(error)")
+                        }
                     }
                 }
 

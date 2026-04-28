@@ -1,3 +1,4 @@
+import AVFoundation
 import SwiftUI
 
 struct SplitView: View {
@@ -234,6 +235,8 @@ struct SplitView: View {
     private func detectSilences() {
         guard let url = session.processedURL ?? session.recordingURL else { return }
         isDetecting = true
+        let capturedThreshold = silenceThreshold
+        let capturedGap = minimumGapSeconds
 
         Task.detached(priority: .userInitiated) {
             guard let samples = loadSamples(from: url) else {
@@ -241,10 +244,10 @@ struct SplitView: View {
                 return
             }
             let sr: Float = 44_100
-            let minDuration = Int(Float(minimumGapSeconds) * sr)
+            let minDuration = Int(Float(capturedGap) * sr)
             let regions = DSPProcessor.detectSilenceRegions(
                 in: samples,
-                threshold: Float(silenceThreshold),
+                threshold: Float(capturedThreshold),
                 minimumDurationSamples: minDuration
             )
 
@@ -333,7 +336,7 @@ struct SplitView: View {
         }
     }
 
-    private func loadSamples(from url: URL) -> [Float]? {
+    nonisolated private func loadSamples(from url: URL) -> [Float]? {
         guard let file = try? AVAudioFile(forReading: url),
               let fmt = AVAudioFormat(commonFormat: .pcmFormatFloat32,
                                       sampleRate: file.fileFormat.sampleRate,
