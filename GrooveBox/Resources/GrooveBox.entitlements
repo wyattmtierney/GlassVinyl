@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Microphone / audio input access for vinyl recording -->
+	<key>com.apple.security.device.audio-input</key>
+	<true/>
+
+	<!-- Read + write files the user explicitly opens or saves -->
+	<key>com.apple.security.files.user-selected.read-write</key>
+	<true/>
+
+	<!-- Write to ~/Documents/GrooveBox for recordings and exports -->
+	<key>com.apple.security.files.downloads.read-write</key>
+	<true/>
+
+	<!-- Outbound network for MusicBrainz + Discogs + Cover Art Archive -->
+	<key>com.apple.security.network.client</key>
+	<true/>
+
+	<!-- App Sandbox -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+</dict>
+</plist>

@@ -1,0 +1,594 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		83CBB01B1A601CBA00E9B192 /* GrooveBoxApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CBB01A1A601CBA00E9B192 /* GrooveBoxApp.swift */; };
+		83CBB01D1A601CBA00E9B192 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CBB01C1A601CBA00E9B192 /* ContentView.swift */; };
+		83CBB01F1A601CBA00E9B192 /* RecordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CBB01E1A601CBA00E9B192 /* RecordView.swift */; };
+		83CBB0211A601CBA00E9B192 /* CleanupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CBB0201A601CBA00E9B192 /* CleanupView.swift */; };
+		83CBB0231A601CBA00E9B192 /* SplitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CBB0221A601CBA00E9B192 /* SplitView.swift */; };
+		83CBB0251A601CBA00E9B192 /* MetadataView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CBB0241A601CBA00E9B192 /* MetadataView.swift */; };
+		83CBB0271A601CBA00E9B192 /* ExportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CBB0261A601CBA00E9B192 /* ExportView.swift */; };
+		83CBB0291A601CBA00E9B192 /* AudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CBB0281A601CBA00E9B192 /* AudioEngine.swift */; };
+		83CBB02B1A601CBA00E9B192 /* WaveformRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CBB02A1A601CBA00E9B192 /* WaveformRenderer.swift */; };
+		83CBB02D1A601CBA00E9B192 /* DSPProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CBB02C1A601CBA00E9B192 /* DSPProcessor.swift */; };
+		83CBB02F1A601CBA00E9B192 /* RecordingSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CBB02E1A601CBA00E9B192 /* RecordingSession.swift */; };
+		83CBB0311A601CBA00E9B192 /* TrackSplit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CBB0301A601CBA00E9B192 /* TrackSplit.swift */; };
+		83CBB0331A601CBA00E9B192 /* AlbumMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CBB0321A601CBA00E9B192 /* AlbumMetadata.swift */; };
+		83CBB0351A601CBA00E9B192 /* MusicBrainzService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CBB0341A601CBA00E9B192 /* MusicBrainzService.swift */; };
+		83CBB0371A601CBA00E9B192 /* DiscogsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CBB0361A601CBA00E9B192 /* DiscogsService.swift */; };
+		83CBB0391A601CBA00E9B192 /* ExportManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CBB0381A601CBA00E9B192 /* ExportManager.swift */; };
+		83CBB03B1A601CBA00E9B192 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CBB03A1A601CBA00E9B192 /* DesignSystem.swift */; };
+		83CBB03D1A601CBA00E9B192 /* RingBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CBB03C1A601CBA00E9B192 /* RingBuffer.swift */; };
+		83CBB03F1A601CBA00E9B192 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 83CBB03E1A601CBA00E9B192 /* Assets.xcassets */; };
+		83CBB0411A601CBA00E9B192 /* DSPProcessorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CBB0401A601CBA00E9B192 /* DSPProcessorTests.swift */; };
+		83CBB0431A601CBA00E9B192 /* AudioEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CBB0421A601CBA00E9B192 /* AudioEngineTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		83CBB0101A601CBA00E9B192 /* GrooveBox.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GrooveBox.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		83CBB0121A601CBA00E9B192 /* GrooveBoxTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GrooveBoxTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		83CBB01A1A601CBA00E9B192 /* GrooveBoxApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrooveBoxApp.swift; sourceTree = "<group>"; };
+		83CBB01C1A601CBA00E9B192 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		83CBB01E1A601CBA00E9B192 /* RecordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordView.swift; sourceTree = "<group>"; };
+		83CBB0201A601CBA00E9B192 /* CleanupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CleanupView.swift; sourceTree = "<group>"; };
+		83CBB0221A601CBA00E9B192 /* SplitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplitView.swift; sourceTree = "<group>"; };
+		83CBB0241A601CBA00E9B192 /* MetadataView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetadataView.swift; sourceTree = "<group>"; };
+		83CBB0261A601CBA00E9B192 /* ExportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportView.swift; sourceTree = "<group>"; };
+		83CBB0281A601CBA00E9B192 /* AudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngine.swift; sourceTree = "<group>"; };
+		83CBB02A1A601CBA00E9B192 /* WaveformRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformRenderer.swift; sourceTree = "<group>"; };
+		83CBB02C1A601CBA00E9B192 /* DSPProcessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DSPProcessor.swift; sourceTree = "<group>"; };
+		83CBB02E1A601CBA00E9B192 /* RecordingSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingSession.swift; sourceTree = "<group>"; };
+		83CBB0301A601CBA00E9B192 /* TrackSplit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackSplit.swift; sourceTree = "<group>"; };
+		83CBB0321A601CBA00E9B192 /* AlbumMetadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumMetadata.swift; sourceTree = "<group>"; };
+		83CBB0341A601CBA00E9B192 /* MusicBrainzService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicBrainzService.swift; sourceTree = "<group>"; };
+		83CBB0361A601CBA00E9B192 /* DiscogsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscogsService.swift; sourceTree = "<group>"; };
+		83CBB0381A601CBA00E9B192 /* ExportManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportManager.swift; sourceTree = "<group>"; };
+		83CBB03A1A601CBA00E9B192 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
+		83CBB03C1A601CBA00E9B192 /* RingBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingBuffer.swift; sourceTree = "<group>"; };
+		83CBB03E1A601CBA00E9B192 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		83CBB0441A601CBA00E9B192 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		83CBB0451A601CBA00E9B192 /* GrooveBox.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GrooveBox.entitlements; sourceTree = "<group>"; };
+		83CBB0401A601CBA00E9B192 /* DSPProcessorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DSPProcessorTests.swift; sourceTree = "<group>"; };
+		83CBB0421A601CBA00E9B192 /* AudioEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngineTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		83CBB0131A601CBA00E9B192 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		83CBB0141A601CBA00E9B192 /* Frameworks (Tests) */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		83CBB0001A601CBA00E9B192 /* GrooveBox */ = {
+			isa = PBXGroup;
+			children = (
+				83CBB01A1A601CBA00E9B192 /* GrooveBoxApp.swift */,
+				83CBB01C1A601CBA00E9B192 /* ContentView.swift */,
+				83CBB0501A601CBA00E9B192 /* Views */,
+				83CBB0511A601CBA00E9B192 /* Engine */,
+				83CBB0521A601CBA00E9B192 /* DSP */,
+				83CBB0531A601CBA00E9B192 /* Models */,
+				83CBB0541A601CBA00E9B192 /* Services */,
+				83CBB0551A601CBA00E9B192 /* Design */,
+				83CBB0561A601CBA00E9B192 /* Utilities */,
+				83CBB0571A601CBA00E9B192 /* Resources */,
+			);
+			path = GrooveBox;
+			sourceTree = "<group>";
+		};
+		83CBB0011A601CBA00E9B192 /* GrooveBoxTests */ = {
+			isa = PBXGroup;
+			children = (
+				83CBB0401A601CBA00E9B192 /* DSPProcessorTests.swift */,
+				83CBB0421A601CBA00E9B192 /* AudioEngineTests.swift */,
+			);
+			path = GrooveBoxTests;
+			sourceTree = "<group>";
+		};
+		83CBB0021A601CBA00E9B192 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				83CBB0101A601CBA00E9B192 /* GrooveBox.app */,
+				83CBB0121A601CBA00E9B192 /* GrooveBoxTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		83CBB0031A601CBA00E9B192 /* MainGroup */ = {
+			isa = PBXGroup;
+			children = (
+				83CBB0001A601CBA00E9B192 /* GrooveBox */,
+				83CBB0011A601CBA00E9B192 /* GrooveBoxTests */,
+				83CBB0021A601CBA00E9B192 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		83CBB0501A601CBA00E9B192 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				83CBB01E1A601CBA00E9B192 /* RecordView.swift */,
+				83CBB0201A601CBA00E9B192 /* CleanupView.swift */,
+				83CBB0221A601CBA00E9B192 /* SplitView.swift */,
+				83CBB0241A601CBA00E9B192 /* MetadataView.swift */,
+				83CBB0261A601CBA00E9B192 /* ExportView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		83CBB0511A601CBA00E9B192 /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				83CBB0281A601CBA00E9B192 /* AudioEngine.swift */,
+				83CBB02A1A601CBA00E9B192 /* WaveformRenderer.swift */,
+			);
+			path = Engine;
+			sourceTree = "<group>";
+		};
+		83CBB0521A601CBA00E9B192 /* DSP */ = {
+			isa = PBXGroup;
+			children = (
+				83CBB02C1A601CBA00E9B192 /* DSPProcessor.swift */,
+			);
+			path = DSP;
+			sourceTree = "<group>";
+		};
+		83CBB0531A601CBA00E9B192 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				83CBB02E1A601CBA00E9B192 /* RecordingSession.swift */,
+				83CBB0301A601CBA00E9B192 /* TrackSplit.swift */,
+				83CBB0321A601CBA00E9B192 /* AlbumMetadata.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		83CBB0541A601CBA00E9B192 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				83CBB0341A601CBA00E9B192 /* MusicBrainzService.swift */,
+				83CBB0361A601CBA00E9B192 /* DiscogsService.swift */,
+				83CBB0381A601CBA00E9B192 /* ExportManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		83CBB0551A601CBA00E9B192 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				83CBB03A1A601CBA00E9B192 /* DesignSystem.swift */,
+			);
+			path = Design;
+			sourceTree = "<group>";
+		};
+		83CBB0561A601CBA00E9B192 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				83CBB03C1A601CBA00E9B192 /* RingBuffer.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		83CBB0571A601CBA00E9B192 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				83CBB03E1A601CBA00E9B192 /* Assets.xcassets */,
+				83CBB0441A601CBA00E9B192 /* Info.plist */,
+				83CBB0451A601CBA00E9B192 /* GrooveBox.entitlements */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		83CBB0081A601CBA00E9B192 /* GrooveBox */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 83CBB0601A601CBA00E9B192 /* Build configuration list for PBXNativeTarget "GrooveBox" */;
+			buildPhases = (
+				83CBB0051A601CBA00E9B192 /* Sources */,
+				83CBB0061A601CBA00E9B192 /* Frameworks */,
+				83CBB0071A601CBA00E9B192 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GrooveBox;
+			productName = GrooveBox;
+			productReference = 83CBB0101A601CBA00E9B192 /* GrooveBox.app */;
+			productType = "com.apple.product-type.application";
+		};
+		83CBB0091A601CBA00E9B192 /* GrooveBoxTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 83CBB0631A601CBA00E9B192 /* Build configuration list for PBXNativeTarget "GrooveBoxTests" */;
+			buildPhases = (
+				83CBB00A1A601CBA00E9B192 /* Sources */,
+				83CBB00B1A601CBA00E9B192 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				83CBB00C1A601CBA00E9B192 /* PBXTargetDependency */,
+			);
+			name = GrooveBoxTests;
+			productName = GrooveBoxTests;
+			productReference = 83CBB0121A601CBA00E9B192 /* GrooveBoxTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		83CBB0041A601CBA00E9B192 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					83CBB0081A601CBA00E9B192 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					83CBB0091A601CBA00E9B192 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 83CBB0081A601CBA00E9B192;
+					};
+				};
+			};
+			buildConfigurationList = 83CBB05D1A601CBA00E9B192 /* Build configuration list for PBXProject "GrooveBox" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 83CBB0031A601CBA00E9B192 /* MainGroup */;
+			productRefGroup = 83CBB0021A601CBA00E9B192 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				83CBB0081A601CBA00E9B192 /* GrooveBox */,
+				83CBB0091A601CBA00E9B192 /* GrooveBoxTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		83CBB0071A601CBA00E9B192 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				83CBB03F1A601CBA00E9B192 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		83CBB0051A601CBA00E9B192 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				83CBB01B1A601CBA00E9B192 /* GrooveBoxApp.swift in Sources */,
+				83CBB01D1A601CBA00E9B192 /* ContentView.swift in Sources */,
+				83CBB01F1A601CBA00E9B192 /* RecordView.swift in Sources */,
+				83CBB0211A601CBA00E9B192 /* CleanupView.swift in Sources */,
+				83CBB0231A601CBA00E9B192 /* SplitView.swift in Sources */,
+				83CBB0251A601CBA00E9B192 /* MetadataView.swift in Sources */,
+				83CBB0271A601CBA00E9B192 /* ExportView.swift in Sources */,
+				83CBB0291A601CBA00E9B192 /* AudioEngine.swift in Sources */,
+				83CBB02B1A601CBA00E9B192 /* WaveformRenderer.swift in Sources */,
+				83CBB02D1A601CBA00E9B192 /* DSPProcessor.swift in Sources */,
+				83CBB02F1A601CBA00E9B192 /* RecordingSession.swift in Sources */,
+				83CBB0311A601CBA00E9B192 /* TrackSplit.swift in Sources */,
+				83CBB0331A601CBA00E9B192 /* AlbumMetadata.swift in Sources */,
+				83CBB0351A601CBA00E9B192 /* MusicBrainzService.swift in Sources */,
+				83CBB0371A601CBA00E9B192 /* DiscogsService.swift in Sources */,
+				83CBB0391A601CBA00E9B192 /* ExportManager.swift in Sources */,
+				83CBB03B1A601CBA00E9B192 /* DesignSystem.swift in Sources */,
+				83CBB03D1A601CBA00E9B192 /* RingBuffer.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		83CBB00A1A601CBA00E9B192 /* Sources (Tests) */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				83CBB0411A601CBA00E9B192 /* DSPProcessorTests.swift in Sources */,
+				83CBB0431A601CBA00E9B192 /* AudioEngineTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		83CBB00C1A601CBA00E9B192 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 83CBB0081A601CBA00E9B192 /* GrooveBox */;
+			targetProxy = 83CBB00D1A601CBA00E9B192 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXContainerItemProxy section */
+		83CBB00D1A601CBA00E9B192 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 83CBB0041A601CBA00E9B192 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 83CBB0081A601CBA00E9B192;
+			remoteInfo = GrooveBox;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin XCBuildConfiguration section */
+		83CBB05E1A601CBA00E9B192 /* Debug (Project) */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		83CBB05F1A601CBA00E9B192 /* Release (Project) */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		83CBB0611A601CBA00E9B192 /* Debug (App) */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "GrooveBox/Resources/GrooveBox.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "GrooveBox/Resources/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.groovebox.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		83CBB0621A601CBA00E9B192 /* Release (App) */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "GrooveBox/Resources/GrooveBox.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "GrooveBox/Resources/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.groovebox.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		83CBB0641A601CBA00E9B192 /* Debug (Tests) */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.groovebox.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GrooveBox.app/Contents/MacOS/GrooveBox";
+			};
+			name = Debug;
+		};
+		83CBB0651A601CBA00E9B192 /* Release (Tests) */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.groovebox.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GrooveBox.app/Contents/MacOS/GrooveBox";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		83CBB05D1A601CBA00E9B192 /* Build configuration list for PBXProject "GrooveBox" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				83CBB05E1A601CBA00E9B192 /* Debug */,
+				83CBB05F1A601CBA00E9B192 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		83CBB0601A601CBA00E9B192 /* Build configuration list for PBXNativeTarget "GrooveBox" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				83CBB0611A601CBA00E9B192 /* Debug */,
+				83CBB0621A601CBA00E9B192 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		83CBB0631A601CBA00E9B192 /* Build configuration list for PBXNativeTarget "GrooveBoxTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				83CBB0641A601CBA00E9B192 /* Debug */,
+				83CBB0651A601CBA00E9B192 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin PBXBuildPhase section (app) */
+		83CBB0061A601CBA00E9B192 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		83CBB00B1A601CBA00E9B192 /* Frameworks (Tests) */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXBuildPhase section (app) */
+
+	};
+	rootObject = 83CBB0041A601CBA00E9B192 /* Project object */;
+}
